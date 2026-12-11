@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>تدريب الوعي الأمني | ماذا يعرف الموقع عنك؟</title>
+<style>
+:root{
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0;
+  --bg:#eef2f7; --card:#ffffff; --accent:#0d9488; --accent2:#0891b2;
+  --danger:#dc2626; --ok:#15803d; --warn:#b45309; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.hero{
+  background:linear-gradient(135deg,#080f1c 0%,#10233f 48%,#0a3a38 100%);
+  color:#e8eefc; padding:44px 24px 60px; position:relative; overflow:hidden;
+}
+.hero::before{
+  content:""; position:absolute; width:520px; height:520px; border-radius:50%;
+  top:-260px; left:-140px;
+  background:radial-gradient(closest-side,rgba(13,148,136,.45),transparent 70%);
+}
+.hero::after{
+  content:""; position:absolute; width:420px; height:420px; border-radius:50%;
+  bottom:-260px; right:-120px;
+  background:radial-gradient(closest-side,rgba(8,145,178,.35),transparent 70%);
+}
+.hero-inner{max-width:1040px; margin:0 auto; position:relative; z-index:1}
+.kicker{
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18);
+  color:#8fe3df; padding:6px 14px; border-radius:999px;
+  font-size:13px; font-weight:600;
+}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+.hero h1{font-size:clamp(23px,3.5vw,37px); margin:18px 0 12px; line-height:1.4; font-weight:800; letter-spacing:-.2px}
+.hero p.lede{color:#b9c6db; max-width:64ch; margin:0; font-size:16px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.chip{
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+  color:#cfdcef; font-size:12.5px; padding:5px 11px; border-radius:8px;
+}
+main{max-width:1040px; margin:-34px auto 0; padding:0 24px 40px; position:relative; z-index:2}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:0 10px 30px rgba(15,23,42,.06); padding:24px; margin-bottom:22px;
+}
+.card > h2{display:flex; align-items:center; gap:10px; font-size:19px; margin:0 0 8px; font-weight:800}
+.card .hint{color:var(--muted); font-size:14px; margin:0 0 18px}
+.icon{
+  width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+  background:linear-gradient(135deg,#0f172a,#134e4a); color:#7fe3df; flex:0 0 auto;
+}
+.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px 18px}
+.row{
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  padding:9px 12px; border:1px solid var(--line); border-radius:10px;
+  background:#f8fafc; font-size:14px; min-height:44px;
+}
+.row .k{color:var(--muted); white-space:nowrap; font-size:13.5px}
+.row .v{font-weight:600; color:var(--ink); text-align:left; direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; max-width:66%}
+.row.wide{grid-column:1/-1}
+.row.wide .v{max-width:84%}
+.row .v.ar{direction:rtl; text-align:right}
+.row .v.pending{color:#94a3b8; font-weight:500}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+button{
+  font:inherit; cursor:pointer; border:0; border-radius:10px; padding:11px 18px;
+  font-weight:700; font-size:14.5px; transition:filter .15s, transform .15s;
+}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5; cursor:not-allowed; box-shadow:none; transform:none}
+.btn-primary{background:linear-gradient(135deg,#0f766e,#0891b2); color:#fff; box-shadow:0 6px 16px rgba(8,145,178,.25)}
+.btn-primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn-ghost{background:#f1f5f9; color:var(--ink2); border:1px solid var(--line)}
+.btn-ghost:hover:not(:disabled){background:#e8eef5}
+.btn-danger{background:#fee2e2; color:#991b1b; border:1px solid #fecaca}
+.btn-danger:hover:not(:disabled){background:#fecaca}
+.msg{padding:12px 14px; border-radius:10px; font-size:14px; border:1px solid; margin-top:14px; display:none; line-height:1.7}
+.msg.show{display:block}
+.msg.ok{background:#ecfdf5; border-color:#a7f3d0; color:#065f46}
+.msg.err{background:#fef2f2; border-color:#fecaca; color:#991b1b}
+.msg.warn{background:#fffbeb; border-color:#fde68a; color:#92400e}
+.msg.info{background:#eff6ff; border-color:#bfdbfe; color:#1e40af}
+.msg b{font-weight:800}
+.alert{
+  display:none; gap:12px; padding:16px 18px; border-radius:14px; margin-bottom:22px;
+  background:#fffbeb; border:1px solid #fde68a; color:#7c2d12; font-size:14.5px;
+  box-shadow:0 8px 24px rgba(180,83,9,.08);
+}
+.alert.show{display:flex}
+.alert .icon{background:linear-gradient(135deg,#b45309,#92400e); color:#ffe9c7}
+.alert strong{display:block; margin-bottom:4px; color:#7c2d12}
+.stage{
+  margin-top:18px; border-radius:14px; overflow:hidden; background:#0b1220;
+  position:relative; aspect-ratio:16/9; width:100%; display:none; border:1px solid #0b1220;
+  box-shadow:0 12px 28px rgba(2,6,23,.22);
+}
+.stage.show{display:block}
+.stage video{width:100%; height:100%; object-fit:cover; display:block}
+.stage.mirror video{transform:scaleX(-1)}
+.cam-label{
+  position:absolute; top:12px; inset-inline-start:12px;
+  background:rgba(2,6,23,.62); color:#dbeafe; font-size:12px; padding:4px 10px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+}
+pre.json{
+  background:#0b1220; color:#c9d6ea; border-radius:12px; padding:16px; margin:0;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+  overflow:auto; max-height:560px; font-size:12.5px; line-height:1.65;
+  direction:ltr; text-align:left; border:1px solid #1e293b;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+}
+.log{font-size:13px; color:var(--muted); margin:14px 0 0; padding:0; list-style:none}
+.log li{padding:7px 0; border-bottom:1px dashed var(--line); display:flex; gap:10px; justify-content:flex-start; align-items:baseline}
+.log li:last-child{border-bottom:0}
+.log code{direction:ltr; font-size:12px; color:#0f766e; background:#ecfdf5; padding:1px 6px; border-radius:6px; font-family:ui-monospace,Menlo,Consolas,monospace}
+.log .st{font-weight:700; font-size:12px}
+.log .st.ok{color:var(--ok)} .log .st.err{color:var(--danger)}
+ul.lessons{margin:0; padding:0; list-style:none; color:var(--ink2); font-size:15px}
+ul.lessons li{position:relative; margin:12px 0; padding-inline-start:26px}
+ul.lessons li::before{
+  content:""; position:absolute; inset-inline-start:4px; top:11px;
+  width:8px; height:8px; border-radius:50%;
+  background:linear-gradient(135deg,#0d9488,#0891b2);
+}
+ul.lessons b{color:var(--ink)}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; padding:3px 10px; border-radius:999px; background:#f1f5f9; color:var(--ink2); border:1px solid var(--line); font-weight:600}
+.pill.ok{background:#ecfdf5; color:#065f46; border-color:#a7f3d0}
+.pill.err{background:#fef2f2; color:#991b1b; border-color:#fecaca}
+.pill.warn{background:#fffbeb; color:#92400e; border-color:#fde68a}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+.card-head h2{margin:0}
+footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted); font-size:13px}
+.foot-inner{border-top:1px solid var(--line); padding-top:18px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center}
+.hidden{display:none!important}
+@media (max-width:640px){
+  .kv{grid-template-columns:1fr}
+  main{padding:0 14px 32px}
+  .card{padding:18px}
+  .hero{padding:32px 16px 52px}
+  .row .v{max-width:60%}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker"><span class="dot"></span> تدريب الوعي الأمني</span>
+    <h1>ماذا يعرف أي موقع عنك قبل أن تسمح له بشيء؟</h1>
+    <p class="lede">
+      صفحة تعمل محلياً داخل متصفحك. تعرض أولاً ما يُجمع عنك تلقائياً بدون أي إذن،
+      ثم تطلب الكاميرا والموقع الدقيق. كل ما يظهر هنا يبقى في هذه الصفحة، ولا يُرسل إلى أي سيرفر.
+    </p>
+    <div class="chips">
+      <span class="chip">بدون إرسال بيانات</span>
+      <span class="chip">بدون مكتبات أو CDN خارجية</span>
+      <span class="chip">بدون تحليلات</span>
+      <span class="chip">ملف واحد يعمل على file://</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="alert" id="iframeWarn" role="alert">
+    <span class="icon">
+      <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 17.6A1.9 1.9 0 0 0 4 20.5h16a1.9 1.9 0 0 0 1.6-2.9L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/></svg>
+    </span>
+    <div>
+      <strong>هذه الصفحة مفتوحة داخل إطار (iframe)، والكاميرا والموقع الدقيق لن يعملا هنا.</strong>
+      المتصفح يمنع الوصول للكاميرا وتحديد الموقع من داخل الإطارات المدمجة، لذلك ستظهر أخطاء رفض أو عدم توفّر.
+      افتح الصفحة كصفحة مستقلة (تبويب كامل) وستعمل الأذونات بشكل طبيعي.
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg>
+        </span>
+        بيانات جُمعت تلقائياً
+      </h2>
+      <span class="pill" id="autoPill">قيد الجمع…</span>
+    </div>
+    <p class="hint">كل ما في هذا القسم يُقرأ من المتصفح مباشرة بدون أي إذن منك: لا نافذة موافقة، ولا سؤال. هذه هي نقطة البداية في أي زيارة.</p>
+    <div class="kv" id="autoGrid"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        الموقع الجغرافي
+      </h2>
+      <span class="pill" id="gpsPill">بانتظار الإذن</span>
+    </div>
+    <p class="hint">أولاً: الموقع التقريبي المستنتج من عنوان IP بدون أي إذن. ثانياً: الموقع الدقيق من الجهاز، وهذا يحتاج موافقتك.</p>
+    <div class="kv" id="ipGrid"></div>
+    <div id="gpsWrap" class="hidden" style="margin-top:14px">
+      <div class="kv" id="gpsGrid"></div>
+    </div>
+    <div class="msg" id="gpsMsg"></div>
+    <div class="actions">
+      <button class="btn-primary" id="btnGps" type="button">طلب الموقع الدقيق (GPS)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/><path d="M3 8.5h4.5M3 15.5h4.5M21 12h-6"/></svg>
+        </span>
+        الكاميرا
+      </h2>
+      <span class="pill" id="camPill">بانتظار الإذن</span>
+    </div>
+    <p class="hint">الكاميرا تُشغّل تلقائياً بمجرد موافقتك على إذن المتصفح. الأزرار هنا لإعادة المحاولة أو التبديل بين الكاميرا الأمامية والخلفية.</p>
+    <div class="stage" id="camStage">
+      <video id="cam" autoplay muted playsinline webkit-playsinline></video>
+      <span class="cam-label" id="camLabel">الكاميرا الأمامية</span>
+    </div>
+    <div class="msg" id="camMsg"></div>
+    <div class="kv" id="camInfo" style="margin-top:14px"></div>
+    <div class="actions">
+      <button class="btn-ghost" id="btnFront" type="button">كاميرا أمامية</button>
+      <button class="btn-ghost" id="btnBack" type="button">كاميرا خلفية</button>
+      <button class="btn-danger" id="btnStop" type="button" disabled>إيقاف الكاميرا</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg>
+        </span>
+        ملخص JSON
+      </h2>
+      <button class="btn-ghost" id="btnCopy" type="button" style="padding:7px 14px;font-size:13px">نسخ الملخص</button>
+    </div>
+    <p class="hint">كل ما جُمع حتى اللحظة في كائن واحد. هذا هو الشكل الذي يخرج من أي صفحة مشابهة، والفرق أن هذه الصفحة لا ترسله لأحد.</p>
+    <pre class="json" id="jsonBox" dir="ltr">جارٍ الجمع…</pre>
+    <ul class="log" id="netLog"></ul>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 18.5V5.5"/></svg>
+        </span>
+        الدروس المستفادة
+      </h2>
+    </div>
+    <ul class="lessons">
+      <li><b>قبل أي إذن، أنت معروف بالفعل.</b> عنوان IP ونوع الجهاز والمتصفح واللغة ودقة الشاشة والمنطقة الزمنية تكفي لرسم صورة تقريبية عنك: بلد، مدينة، مزوّد خدمة، ونوع جهازك.</li>
+      <li><b>الحد الحقيقي هو نافذة الإذن.</b> الكاميرا والموقع الدقيق لا يُفتحان إلا بموافقة صريحة منك، وهذا هو الفرق بين «معلومات عامة» و«معلومات شخصية».</li>
+      <li><b>الموافقة تبقى محفوظة.</b> بعد الضغط على «سماح» مرة، المواقع لا تسألك كل مرة. راجع أذونات المواقع من أيقونة القفل بجوار العنوان بانتظام.</li>
+      <li><b>انظر إلى النطاق قبل الموافقة.</b> الاسم في شريط العنوان هو من سيستلم الصورة أو الموقع. اسم مشابه بحرف واحد قد يكون موقعاً مختلفاً تماماً.</li>
+      <li><b>لاحظ ما يخرج من جهازك.</b> افتح أدوات المطور (F12) ثم تبويب Network في أي صفحة، وسترى بالضبط إلى أين تذهب البيانات.</li>
+      <li><b>هذه الصفحة لا ترسل شيئاً.</b> الطلبات الشبكية الوحيدة فيها هي استعلام الموقع التقريبي من عنوان IP، ولو فشل يجرّب بديلاً. لا تحليلات ولا صور خارجية ولا مكتبات.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>صفحة تدريبية محلية · كل البيانات تبقى داخل المتصفح · لا كوكيز تحليلية · لا مكتبات خارجية</span>
+    <span class="pill" id="netPill">الطلبات الشبكية: 0</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var inIframe = (function () {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  })();
+
+  var state = {
+    auto: {},
+    perms: null,
+    ip: null,
+    gps: null,
+    camera: { status: "idle" },
+    battery: null,
+    network: []
+  };
+
+  var flags = {
+    cameraBusy: false, cameraOk: false, cameraDenied: false,
+    geoBusy: false, geoOk: false, geoDenied: false,
+    gestureUsed: false
+  };
+
+  var camToken = 0;
+  var geoToken = 0;
+  var facing = "user";
+
+  function $(id) { return document.getElementById(id); }
+
+  function val(v) {
+    if (v === null || v === undefined || v === "" || v === false) return "غير متاح";
+    if (v === true) return "نعم";
+    return String(v);
+  }
+
+  function addRow(box, label, value, opts) {
+    opts = opts || {};
+    var row = document.createElement("div");
+    row.className = "row" + (opts.wide ? " wide" : "");
+    var k = document.createElement("span");
+    k.className = "k";
+    k.textContent = label;
+    var v = document.createElement("span");
+    v.className = "v" + (opts.ar ? " ar" : "") + (opts.pending ? " pending" : "");
+    v.textContent = value;
+    row.appendChild(k);
+    row.appendChild(v);
+    box.appendChild(row);
+    return v;
+  }
+
+  function fillGrid(box, rows) {
+    if (!box) return;
+    box.textContent = "";
+    rows.forEach(function (it) { addRow(box, it.k, it.v, { ar: it.ar, pending: it.pending, wide: it.wide }); });
+  }
+
+  function showMsg(el, kind, html) {
+    if (!el) return;
+    el.className = "msg show " + kind;
+    el.textContent = "";
+    String(html).split("\n").forEach(function (line, i) {
+      if (i) el.appendChild(document.createElement("br"));
+      el.appendChild(document.createTextNode(line));
+    });
+  }
+
+  function setPill(el, text, kind) {
+    if (!el) return;
+    el.className = "pill" + (kind ? " " + kind : "");
+    el.textContent = text;
+  }
+
+  function utcOffset() {
+    var m = -new Date().getTimezoneOffset();
+    var sign = m >= 0 ? "+" : "-";
+    var abs = Math.abs(m);
+    return "UTC" + sign + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
+  }
+
+  /* ---------- 1. automatic device data ---------- */
+
+  function autoRows() {
+    var n = navigator;
+    var conn = n.connection || n.mozConnection || n.webkitConnection || null;
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { tz = ""; }
+    var dnt = n.doNotTrack || n.msDoNotTrack || (window.doNotTrack) || "";
+    var rows = [];
+
+    rows.push({ k: "عنوان IP العام", v: state.ip ? state.ip.ip : "قيد الجمع…", pending: !state.ip });
+    rows.push({ k: "المنصة (platform)", v: val(n.platform || (n.userAgentData && n.userAgentData.platform)) });
+    rows.push({ k: "الجهة المصدّرة (vendor)", v: val(n.vendor) });
+    rows.push({ k: "لغة المتصفح", v: val(n.language) });
+    rows.push({ k: "كل اللغات المفضّلة", v: (n.languages && n.languages.length) ? n.languages.join(" , ") : val(n.language) });
+    rows.push({ k: "مقاس الشاشة", v: screen.width + " × " + screen.height + " بكسل" });
+    rows.push({ k: "المساحة المتاحة للعرض", v: screen.availWidth + " × " + screen.availHeight + " بكسل" });
+    rows.push({ k: "مقاس نافذة المتصفح", v: window.innerWidth + " × " + window.innerHeight + " بكسل" });
+    rows.push({ k: "كثافة البكسل (DPR)", v: String(window.devicePixelRatio || 1) });
+    rows.push({ k: "عدد أنوية المعالج", v: n.hardwareConcurrency ? String(n.hardwareConcurrency) : "غير متاح" });
+    rows.push({ k: "ذاكرة الجهاز", v: n.deviceMemory ? n.deviceMemory + " GB" : "غير متاح على هذا المتصفح" });
+    rows.push({ k: "المنطقة الزمنية", v: (tz || "غير متاح") + " (" + utcOffset() + ")" });
+    rows.push({ k: "الكوكيز مفعّلة", v: n.cookieEnabled ? "نعم" : "لا", ar: true });
+    rows.push({ k: "طلب عدم التتبع (DNT)", v: dnt ? "مفعّل (" + dnt + ")" : "غير مفعّل", ar: true });
+    rows.push({ k: "عارض PDF مدمج", v: ("pdfViewerEnabled" in n) ? (n.pdfViewerEnabled ? "مدعوم" : "غير مدعوم") : "غير متاح", ar: true });
+    rows.push({ k: "نقاط اللمس", v: String(n.maxTouchPoints || 0) });
+    rows.push({ k: "حالة الاتصال", v: n.onLine ? "متصل" : "غير متصل", ar: true });
+    rows.push({ k: "نوع الاتصال (effectiveType)", v: conn && conn.effectiveType ? conn.effectiveType : "غير متاح" });
+    rows.push({ k: "سرعة التنزيل التقديرية", v: conn && conn.downlink ? conn.downlink + " Mbps" : "غير متاح" });
+    rows.push({ k: "زمن الاستجابة (rtt)", v: conn && conn.rtt ? conn.rtt + " ms" : "غير متاح" });
+    rows.push({ k: "توفير البيانات (saveData)", v: conn && ("saveData" in conn) ? (conn.saveData ? "مفعّل" : "غير مفعّل") : "غير متاح", ar: true });
+    rows.push({ k: "البطارية", v: state.battery ? (Math.round(state.battery.level * 100) + "%" + (state.battery.charging ? " · تُشحن" : "")) : "غير مدعومة على هذا المتصفح", ar: !!state.battery });
+    rows.push({ k: "سياق آمن (secure context)", v: window.isSecureContext ? "نعم" : "لا (قد تُمنع بعض الأذونات)", ar: !window.isSecureContext });
+    rows.push({ k: "داخل إطار iframe", v: inIframe ? "نعم" : "لا", ar: true });
+    rows.push({ k: "User Agent", v: val(n.userAgent), wide: true });
+    return rows;
+  }
+
+  function renderAuto() {
+    fillGrid($("autoGrid"), autoRows());
+    var g = $("autoGrid");
+    if (g && !g.children.length) return;
+    setPill($("autoPill"), state.ip ? "تم الجمع" : "قيد الجمع…", state.ip ? "ok" : "");
+  }
+
+  function detectBattery() {
+    if (!navigator.getBattery) return;
+    navigator.getBattery().then(function (b) {
+      state.battery = { level: b.level, charging: b.charging };
+      renderAuto(); renderJson();
+      b.addEventListener("levelchange", function () { state.battery.level = b.level; renderAuto(); renderJson(); });
+      b.addEventListener("chargingchange", function () { state.battery.charging = b.charging; renderAuto(); renderJson(); });
+    }).catch(function () {});
+  }
+
+  /* ---------- 2. approximate location from IP (HTTPS only) ---------- */
+
+  var PROVIDERS = [
+    {
+      name: "ipwho.is",
+      url: "https://ipwho.is/",
+      map: function (d) {
+        if (!d || d.success === false || !d.ip) throw new Error((d && d.message) || "رد غير صالح");
+        var c = d.connection || {};
+        return {
+          ip: d.ip, country: d.country || "", countryCode: d.country_code || "",
+          region: d.region || "", city: d.city || "",
+          isp: c.isp || c.org || "", org: c.org || "",
+          lat: d.latitude, lon: d.longitude,
+          timezone: (d.timezone && d.timezone.id) || "",
+          source: "ipwho.is"
+        };
+      }
+    },
+    {
+      name: "ipapi.co",
+      url: "https://ipapi.co/json/",
+      map: function (d) {
+        if (!d || d.error || !d.ip) throw new Error((d && d.reason) || "رد غير صالح");
+        return {
+          ip: d.ip, country: d.country_name || "", countryCode: d.country_code || "",
+          region: d.region || "", city: d.city || "",
+          isp: d.org || "", org: d.org || "",
+          lat: d.latitude, lon: d.longitude,
+          timezone: d.timezone || "",
+          source: "ipapi.co"
+        };
+      }
+    }
+  ];
+
+  function logNet(url, ok, note) {
+    state.network.push({ at: new Date().toISOString(), url: url, ok: ok, note: note || "" });
+    renderLog(); renderJson();
+  }
+
+  function renderLog() {
+    var box = $("netLog");
+    if (!box) return;
+    box.textContent = "";
+    if (!state.network.length) {
+      var li0 = document.createElement("li");
+      li0.textContent = "لا طلبات شبكية حتى الآن.";
+      box.appendChild(li0);
+    }
+    state.network.forEach(function (e) {
+      var li = document.createElement("li");
+      var code = document.createElement("code");
+      code.textContent = e.url;
+      var st = document.createElement("span");
+      st.className = "st " + (e.ok ? "ok" : "err");
+      st.textContent = e.ok ? "نجح" : "فشل";
+      li.appendChild(st);
+      li.appendChild(code);
+      box.appendChild(li);
+    });
+    setPill($("netPill"), "الطلبات الشبكية: " + state.network.length, "");
+  }
+
+  function fetchJson(url, ms) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms || 9000);
+    return fetch(url, {
+      method: "GET", mode: "cors", cache: "no-store",
+      credentials: "omit", referrerPolicy: "no-referrer",
+      signal: ctrl.signal
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  function collectIpGeo() {
+    var i = 0;
+    function next() {
+      if (i >= PROVIDERS.length) {
+        fillGrid($("ipGrid"), [
+          { k: "عنوان IP", v: "غير متاح" },
+          { k: "الدولة", v: "تعذّر الاستعلام من كل المزوّدين", ar: true },
+          { k: "المصدر", v: "—" }
+        ]);
+        setPill($("gpsPill"), "تعذّر تحديد الموقع التقريبي", "err");
+        return;
+      }
+      var p = PROVIDERS[i++];
+      fetchJson(p.url, 9000).then(function (data) {
+        var info = p.map(data);
+        state.ip = info;
+        logNet(p.url, true, "نجح");
+        renderIp(); renderAuto(); renderJson();
+      }).catch(function (err) {
+        logNet(p.url, false, (err && err.name) || "error");
+        next();
+      });
+    }
+    next();
+  }
+
+  function renderIp() {
+    var d = state.ip;
+    if (!d) {
+      fillGrid($("ipGrid"), [
+        { k: "عنوان IP", v: "قيد الجمع…", pending: true },
+        { k: "الدولة", v: "قيد الجمع…", pending: true, ar: true },
+        { k: "المدينة", v: "قيد الجمع…", pending: true, ar: true },
+        { k: "المنطقة", v: "قيد الجمع…", pending: true, ar: true },
+        { k: "مزوّد الخدمة (ISP)", v: "قيد الجمع…", pending: true, ar: true },
+        { k: "المصدر", v: "—" }
+      ]);
+      return;
+    }
+    fillGrid($("ipGrid"), [
+      { k: "عنوان IP", v: val(d.ip) },
+      { k: "الدولة", v: (d.country || "غير متاح") + (d.countryCode ? " (" + d.countryCode + ")" : ""), ar: true },
+      { k: "المدينة", v: val(d.city), ar: true },
+      { k: "المنطقة", v: val(d.region), ar: true },
+      { k: "مزوّد الخدمة (ISP)", v: val(d.isp), ar: true },
+      { k: "إحداثيات تقريبية", v: (d.lat != null && d.lon != null) ? (Number(d.lat).toFixed(3) + ", " + Number(d.lon).toFixed(3)) : "غير متاح" },
+      { k: "المنطقة الزمنية", v: val(d.timezone) },
+      { k: "المصدر", v: d.source }
+    ]);
+  }
+
+  /* ---------- 3. precise location (device GPS) ---------- */
+
+  var IFRAME_TEXT = "الكاميرا والموقع الدقيق لا يعملان داخل إطار iframe: المتصفح يمنع الأذونات في الإطارات المدمجة. افتح هذه الصفحة كصفحة مستقلة في تبويب كامل ثم أعد المحاولة.";
+
+  function localStamp(ts) {
+    var d = new Date(ts);
+    function p(x) { return String(x).padStart(2, "0"); }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " +
+      p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+
+  function gpsText(code, err) {
+    if (code === 1) {
+      return "تم رفض إذن الموقع، ولن يسألك المتصفح مرة أخرى من نفسه.\n" +
+        "لإعادة التفعيل: اضغط أيقونة القفل أو الإعدادات بجوار عنوان الصفحة ← «الموقع» ← «سماح» ← أعد تحميل الصفحة.\n" +
+        "على أندرويد: قائمة المتصفح ← الإعدادات ← إعدادات الموقع ← اسم هذا الموقع ← سماح.\n" +
+        "على آيفون: الإعدادات ← سفاري ← الموقع ← «اسأل» أو «سماح»، وتأكد أن خدمة الموقع مفعّلة للجهاز.\n" +
+        "هذا القرار يخص الموقع الجغرافي فقط، وليس الكاميرا.";
+    }
+    if (code === 2) {
+      return "الموقع غير متاح حالياً: الجهاز لم يستطع تحديد موقعك.\n" +
+        "الأسباب الشائعة: خدمة الموقع مطفأة في نظام التشغيل، لا إشارة GPS ولا شبكة تكفي للتقدير، أو الجهاز (كمبيوتر مكتبي) لا يملك وسيلة تحديد.\n" +
+        "فعّل خدمة الموقع من إعدادات النظام ثم أعد المحاولة.";
+    }
+    if (code === 3) {
+      return "انتهت مهلة تحديد الموقع (15 ثانية) قبل الوصول إلى قراءة مقبولة.\n" +
+        "يحدث كثيراً في الأماكن المغلقة أو مع ضعف إشارة GPS. جرّب في مكان مفتوح، أو أعد المحاولة الآن.";
+    }
+    return "تعذّر تحديد الموقع. نوع الخطأ: " + (err && err.message ? err.message : "غير معروف") + "\nأعد المحاولة، ولو تكرر تحقق من إعدادات الموقع في النظام والمتصفح.";
+  }
+
+  function requestGps(opts) {
+    opts = opts || {};
+    var msgBox = $("gpsMsg");
+    if (inIframe) { showMsg(msgBox, "warn", IFRAME_TEXT); return; }
+    if (flags.geoDenied && !opts.manual) return;
+    if (flags.geoBusy) return;
+    if (!navigator.geolocation) {
+      showMsg(msgBox, "err", "هذا المتصفح لا يدعم تحديد الموقع (navigator.geolocation غير متاح).");
+      setPill($("gpsPill"), "غير مدعوم", "err");
+      return;
+    }
+    if (!window.isSecureContext && location.protocol !== "file:") {
+      showMsg(msgBox, "err", "تحديد الموقع يحتاج سياقاً آمناً: افتح الصفحة عبر HTTPS أو من ملف محلي (file://). الصفحات المفتوحة عبر http لا تحصل على الموقع.");
+      setPill($("gpsPill"), "سياق غير آمن", "err");
+      return;
+    }
+    flags.geoBusy = true;
+    var token = ++geoToken;
+    setPill($("gpsPill"), "جاري الطلب…", "warn");
+    showMsg(msgBox, "info", "جاري تحديد موقعك… وافق على إذن المتصفح وسيظهر الموقع هنا مباشرة.");
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (token !== geoToken) return;
+      flags.geoBusy = false; flags.geoOk = true; flags.geoDenied = false;
+      var c = pos.coords;
+      state.gps = {
+        latitude: c.latitude, longitude: c.longitude,
+        accuracyMeters: Math.round(c.accuracy),
+        altitude: c.altitude, heading: c.heading, speed: c.speed,
+        timestamp: new Date(pos.timestamp).toISOString(),
+        source: "device (GPS/network)"
+      };
+      $("gpsWrap").classList.remove("hidden");
+      fillGrid($("gpsGrid"), [
+        { k: "خط العرض", v: c.latitude.toFixed(6) },
+        { k: "خط الطول", v: c.longitude.toFixed(6) },
+        { k: "دقة القراءة", v: "± " + Math.round(c.accuracy) + " متر" },
+        { k: "الارتفاع", v: c.altitude != null ? Math.round(c.altitude) + " متر" : "غير متاح" },
+        { k: "وقت القراءة", v: localStamp(pos.timestamp) },
+        { k: "مصدر القراءة", v: "جهاز (GPS/شبكة)", ar: true }
+      ]);
+      setPill($("gpsPill"), "تم تحديد الموقع", "ok");
+      showMsg(msgBox, "ok", "تم تحديد موقعك بدقة ± " + Math.round(c.accuracy) + " متر. هذه أدق معلومة يمكن لأي صفحة الحصول عليها، وهي لا تُطلب إلا بموافقتك.");
+      renderJson();
+    }, function (err) {
+      if (token !== geoToken) return;
+      flags.geoBusy = false;
+      if (err && err.code === 1) flags.geoDenied = true;
+      var kind = (err && err.code === 1) ? "err" : "warn";
+      showMsg(msgBox, kind, gpsText(err && err.code, err));
+      setPill($("gpsPill"), err && err.code === 1 ? "الإذن مرفوض" : "تعذّر تحديد الموقع", "err");
+      state.gps = { status: "error", code: err && err.code, message: err && err.message || "" };
+      renderJson();
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  }
+
+  /* ---------- 4. camera ---------- */
+
+  function camMsg(kind, text) { showMsg($("camMsg"), kind, text); }
+
+  function camText(name, err) {
+    var m = {
+      NotAllowedError: "تم رفض إذن الكاميرا، ولن يسألك المتصفح مرة أخرى من نفسه.\n" +
+        "لإعادة التفعيل: أيقونة القفل أو الإعدادات بجوار عنوان الصفحة ← «الكاميرا» ← «سماح» ← أعد تحميل الصفحة.\n" +
+        "على أندرويد: إعدادات المتصفح ← إعدادات الموقع ← اسم هذا الموقع ← الكاميرا ← سماح.\n" +
+        "على آيفون: الإعدادات ← سفاري ← الكاميرا ← «اسأل» أو «سماح».\n" +
+        "لو كانت الكاميرا قيد الاستخدام في تطبيق آخر فأغلقه ثم أعد المحاولة.",
+      PermissionDeniedError: "تم رفض إذن الكاميرا. افتح إعدادات الموقع من أيقونة القفل بجوار العنوان، اسمح بالكاميرا، ثم أعد تحميل الصفحة.",
+      NotFoundError: "لا توجد كاميرا متاحة على هذا الجهاز.\nالمتصفح لم يجد أي كاميرا متصلة أو مفعّلة: قد تكون معطّلة من إعدادات النظام، أو مغطاة بغطاء أو مفتاح تعطيل، أو غير موجودة أصلاً على هذا الجهاز.",
+      DevicesNotFoundError: "لا توجد كاميرا متاحة على هذا الجهاز. تأكد من توصيل كاميرا أو تفعيلها من إعدادات النظام.",
+      SecurityError: "منع المتصفح الوصول إلى الكاميرا لأسباب أمنية.\nالصفحة يجب أن تعمل في سياق آمن (HTTPS أو ملف محلي file://) وليس داخل إطار iframe، وأن تكون الكاميرا غير محجوبة بسياسة الجهاز أو إدارة الشبكة.",
+      NotReadableError: "الكاميرا موجودة لكن لا يمكن قراءتها الآن: تطبيق آخر يستخدمها (اجتماع فيديو أو محادثة)، أو عطل في تعريفها.\nأغلق التطبيقات الأخرى التي تستخدم الكاميرا ثم أعد المحاولة.",
+      TrackStartError: "تعذّر بدء تشغيل الكاميرا: الجهاز مشغول أو هناك عطل في التعريف. أغلق التطبيقات الأخرى وأعد المحاولة.",
+      OverconstrainedError: "الكاميرا المطلوبة غير متوفرة بهذه المواصفات على هذا الجهاز (مثلاً كاميرا خلفية على كمبيوتر مكتبي). جرّب الكاميرا الأمامية.",
+      AbortError: "توقف طلب تشغيل الكاميرا. أعد المحاولة.",
+      TypeError: "طلب الكاميرا غير صالح أو الصفحة لا تسمح به في هذا السياق. تأكد أن الصفحة تعمل عبر HTTPS أو file:// وليست داخل iframe."
+    };
+    if (m[name]) return m[name];
+    return "تعذّر تشغيل الكاميرا. نوع الخطأ: " + name + (err && err.message ? " — " + err.message : "") + "\nتأكد أن المتصفح محدّث وأن الصفحة تعمل في سياق آمن.";
+  }
+
+  function stopStream(updateUi) {
+    var v = $("cam");
+    if (v && v.srcObject) {
+      v.srcObject.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      v.srcObject = null;
+    }
+    if (updateUi !== false) {
+      $("camStage").classList.remove("show");
+      $("camStage").classList.remove("mirror");
+      $("btnStop").disabled = true;
+      setPill($("camPill"), "متوقفة", "");
+      camMsg("info", "تم إيقاف الكاميرا وتحرير الجهاز. اضغط «كاميرا أمامية» أو «كاميرا خلفية» لتشغيلها من جديد.");
+      state.camera = { status: "stopped" };
+      renderJson();
+    }
+  }
+
+  function startCamera(which, opts) {
+    opts = opts || {};
+    if (inIframe) { camMsg("warn", IFRAME_TEXT); return; }
+    if (flags.cameraDenied && !opts.manual) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      camMsg("err", "هذا المتصفح لا يوفّر واجهة الكاميرا (navigator.mediaDevices.getUserMedia غير متاح).\nافتح الصفحة عبر HTTPS أو من ملف محلي، وليس داخل iframe.");
+      setPill($("camPill"), "غير مدعوم", "err");
+      return;
+    }
+    facing = which === "environment" ? "environment" : "user";
+    var token = ++camToken;
+    flags.cameraBusy = true;
+    stopStream(false);
+    $("btnStop").disabled = true;
+    setPill($("camPill"), "جاري التشغيل…", "warn");
+    camMsg("info", "جاري تشغيل الكاميرا… وافق على إذن المتصفح وسيبدأ الفيديو تلقائياً.");
+
+    var list = facing === "environment"
+      ? [{ video: { facingMode: { ideal: "environment" } }, audio: false }, { video: true, audio: false }]
+      : [{ video: { facingMode: { ideal: "user" } }, audio: false }, { video: true, audio: false }];
+
+    function attempt(idx) {
+      navigator.mediaDevices.getUserMedia(list[idx]).then(function (stream) {
+        if (token !== camToken) {
+          stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+          return;
+        }
+        attach(stream);
+      }).catch(function (err) {
+        if (token !== camToken) return;
+        var n = err && err.name;
+        if ((n === "OverconstrainedError" || n === "TypeError") && idx + 1 < list.length) { attempt(idx + 1); return; }
+        flags.cameraBusy = false;
+        if (n === "NotAllowedError" || n === "PermissionDeniedError") flags.cameraDenied = true;
+        $("camStage").classList.remove("show");
+        setPill($("camPill"), "تعذّر التشغيل", "err");
+        fillGrid($("camInfo"), [
+          { k: "الحالة", v: "تعذّر التشغيل", ar: true },
+          { k: "نوع الخطأ", v: n || "unknown" },
+          { k: "الاتجاه المطلوب", v: facing === "user" ? "أمامية" : "خلفية", ar: true },
+          { k: "الدقة", v: "—" },
+          { k: "الصوت", v: "مغلق (muted)", ar: true }
+        ]);
+        camMsg((n === "NotAllowedError" || n === "PermissionDeniedError" || n === "SecurityError") ? "err" : "warn", camText(n, err));
+        state.camera = { status: "error", errorName: n || "unknown", errorMessage: (err && err.message) || "" };
+        renderJson();
+      });
+    }
+
+    function attach(stream) {
+      flags.cameraBusy = false; flags.cameraOk = true; flags.cameraDenied = false;
+      var v = $("cam");
+      v.muted = true;
+      v.defaultMuted = true;
+      v.autoplay = true;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("webkit-playsinline", "");
+      v.srcObject = stream;
+      var stage = $("camStage");
+      stage.classList.add("show");
+      stage.classList.toggle("mirror", facing === "user");
+      $("camLabel").textContent = facing === "user" ? "الكاميرا الأمامية" : "الكاميرا الخلفية";
+      $("btnStop").disabled = false;
+      var p = v.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          camMsg("info", "الفيديو جاهز لكن المتصفح لم يبدأ التشغيل تلقائياً. اضغط على الصورة لبدء العرض.");
+        });
+      }
+      var track = stream.getVideoTracks()[0];
+      var s = (track && track.getSettings) ? track.getSettings() : {};
+      state.camera = {
+        status: "active",
+        facing: facing === "user" ? "front" : "back",
+        label: (track && track.label) || "غير معروف",
+        width: s.width || v.videoWidth || null,
+        height: s.height || v.videoHeight || null
+      };
+      fillGrid($("camInfo"), [
+        { k: "الحالة", v: "تعمل الآن", ar: true },
+        { k: "الكاميرا المستخدمة", v: state.camera.label },
+        { k: "الاتجاه", v: facing === "user" ? "أمامية" : "خلفية", ar: true },
+        { k: "الدقة", v: (state.camera.width && state.camera.height) ? state.camera.width + " × " + state.camera.height : "غير متاح" },
+        { k: "الصوت", v: "مغلق (muted)", ar: true }
+      ]);
+      setPill($("camPill"), "الكاميرا تعمل", "ok");
+      camMsg("ok", "الكاميرا تعمل الآن داخل الصفحة. الفيديو يُعرض محلياً فقط: لم يُسجَّل ولم يُرسل إلى أي مكان.");
+      v.onloadedmetadata = function () {
+        state.camera.width = v.videoWidth; state.camera.height = v.videoHeight;
+        fillGrid($("camInfo"), [
+          { k: "الحالة", v: "تعمل الآن", ar: true },
+          { k: "الكاميرا المستخدمة", v: state.camera.label },
+          { k: "الاتجاه", v: facing === "user" ? "أمامية" : "خلفية", ar: true },
+          { k: "الدقة", v: v.videoWidth + " × " + v.videoHeight },
+          { k: "الصوت", v: "مغلق (muted)", ar: true }
+        ]);
+        renderJson();
+      };
+      renderJson();
+    }
+
+    attempt(0);
+  }
+
+  /* ---------- 5. JSON summary ---------- */
+
+  function summary() {
+    var n = navigator;
+    var conn = n.connection || n.mozConnection || n.webkitConnection || null;
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { tz = ""; }
+    var dnt = n.doNotTrack || n.msDoNotTrack || window.doNotTrack || "";
+    return {
+      generatedAt: new Date().toISOString(),
+      page: {
+        url: location.href,
+        protocol: location.protocol,
+        secureContext: window.isSecureContext,
+        inIframe: inIframe
+      },
+      permissionStates: state.perms,
+      automatic: {
+        ip: state.ip ? state.ip.ip : null,
+        userAgent: n.userAgent,
+        platform: n.platform || (n.userAgentData && n.userAgentData.platform) || null,
+        vendor: n.vendor || null,
+        language: n.language,
+        languages: n.languages ? Array.prototype.slice.call(n.languages) : null,
+        screen: {
+          width: screen.width, height: screen.height,
+          availWidth: screen.availWidth, availHeight: screen.availHeight,
+          dpr: window.devicePixelRatio || 1,
+          innerWidth: window.innerWidth, innerHeight: window.innerHeight
+        },
+        hardwareConcurrency: n.hardwareConcurrency || null,
+        deviceMemoryGB: n.deviceMemory || null,
+        timezone: tz || null,
+        utcOffset: utcOffset(),
+        cookiesEnabled: n.cookieEnabled,
+        doNotTrack: dnt || null,
+        pdfViewerEnabled: ("pdfViewerEnabled" in n) ? n.pdfViewerEnabled : null,
+        maxTouchPoints: n.maxTouchPoints || 0,
+        online: n.onLine,
+        connection: conn ? {
+          effectiveType: conn.effectiveType || null,
+          downlinkMbps: (conn.downlink != null) ? conn.downlink : null,
+          rttMs: (conn.rtt != null) ? conn.rtt : null,
+          saveData: ("saveData" in conn) ? conn.saveData : null
+        } : null,
+        battery: state.battery
+      },
+      ipGeolocation: state.ip,
+      preciseLocation: state.gps,
+      camera: state.camera,
+      networkRequests: state.network
+    };
+  }
+
+  function renderJson() {
+    var box = $("jsonBox");
+    if (!box) return;
+    try { box.textContent = JSON.stringify(summary(), null, 2); }
+    catch (e) { box.textContent = "تعذّر بناء الملخص: " + e.message; }
+  }
+
+  /* ---------- 6. permissions, auto-start, first-gesture fallback ---------- */
+
+  function readPermStates() {
+    var out = { camera: "unknown", geolocation: "unknown" };
+    if (!navigator.permissions || !navigator.permissions.query) return Promise.resolve(out);
+    function q(name) {
+      try { return navigator.permissions.query({ name: name }); }
+      catch (e) { return Promise.resolve(null); }
+    }
+    return Promise.all([q("camera"), q("geolocation")]).then(function (res) {
+      if (res[0]) out.camera = res[0].state;
+      if (res[1]) out.geolocation = res[1].state;
+      return out;
+    }).catch(function () { return out; });
+  }
+
+  function armGestureFallback() {
+    function handler(ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest("button")) return;
+      if (flags.gestureUsed) return;
+      flags.gestureUsed = true;
+      ["pointerdown", "touchstart", "click", "keydown"].forEach(function (name) {
+        document.removeEventListener(name, handler, true);
+      });
+      if (inIframe) return;
+      if (!flags.cameraOk && !flags.cameraDenied && !flags.cameraBusy) startCamera(facing, { auto: true });
+      if (!flags.geoOk && !flags.geoDenied && !flags.geoBusy) requestGps({ auto: true });
+    }
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(function (name) {
+      document.addEventListener(name, handler, true);
+    });
+  }
+
+  function copySummary() {
+    var text;
+    try { text = JSON.stringify(summary(), null, 2); } catch (e) { return; }
+    var btn = $("btnCopy");
+    function done(ok) {
+      var old = btn.textContent;
+      btn.textContent = ok ? "تم النسخ" : "تعذّر النسخ";
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  }
+
+  function boot() {
+    if (inIframe) $("iframeWarn").classList.add("show");
+    renderAuto(); renderIp(); renderLog(); renderJson();
+    fillGrid($("camInfo"), [
+      { k: "الحالة", v: "لم تبدأ بعد", ar: true },
+      { k: "الكاميرا المستخدمة", v: "—" },
+      { k: "الاتجاه", v: "—", ar: true },
+      { k: "الدقة", v: "—" },
+      { k: "الصوت", v: "مغلق (muted)", ar: true }
+    ]);
+
+    detectBattery();
+    collectIpGeo();
+
+    if (!inIframe) {
+      startCamera("user", { auto: true });
+      requestGps({ auto: true });
+    } else {
+      setPill($("camPill"), "معطّل داخل iframe", "warn");
+      setPill($("gpsPill"), "معطّل داخل iframe", "warn");
+      camMsg("warn", IFRAME_TEXT);
+      showMsg($("gpsMsg"), "warn", IFRAME_TEXT);
+    }
+
+    readPermStates().then(function (p) {
+      state.perms = p;
+      if (!inIframe) {
+        if (p.camera === "granted" && !flags.cameraOk && !flags.cameraBusy && !flags.cameraDenied) startCamera(facing, { auto: true });
+        if (p.geolocation === "granted" && !flags.geoOk && !flags.geoBusy && !flags.geoDenied) requestGps({ auto: true });
+      }
+      renderJson();
+    });
+
+    armGestureFallback();
+
+    $("btnGps").addEventListener("click", function () { requestGps({ manual: true }); });
+    $("btnFront").addEventListener("click", function () { startCamera("user", { manual: true }); });
+    $("btnBack").addEventListener("click", function () { startCamera("environment", { manual: true }); });
+    $("btnStop").addEventListener("click", function () {
+      camToken++;
+      flags.cameraBusy = false;
+      stopStream(true);
+    });
+    $("btnCopy").addEventListener("click", copySummary);
+
+    var v = $("cam");
+    v.addEventListener("click", function () {
+      if (v.paused && v.srcObject) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    window.addEventListener("online", function () { renderAuto(); });
+    window.addEventListener("offline", function () { renderAuto(); });
+    window.addEventListener("resize", function () { renderAuto(); });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
