@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة المدرب | تدريب الوعي الأمني</title>
+<style>
+:root{
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0;
+  --bg:#eef2f7; --card:#ffffff; --accent:#0d9488; --accent2:#0891b2;
+  --danger:#dc2626; --ok:#15803d; --warn:#b45309; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#080f1c 0%,#10233f 48%,#0a3a38 100%);color:#e8eefc;padding:34px 24px 54px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;top:-260px;left:-140px;background:radial-gradient(closest-side,rgba(13,148,136,.45),transparent 70%)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;bottom:-260px;right:-120px;background:radial-gradient(closest-side,rgba(8,145,178,.35),transparent 70%)}
+.hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#8fe3df;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+.hero h1{font-size:clamp(22px,3.2vw,34px);margin:16px 0 10px;line-height:1.4;font-weight:800}
+.hero p.lede{color:#b9c6db;max-width:70ch;margin:0;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cfdcef;font-size:12.5px;padding:5px 11px;border-radius:8px;direction:ltr}
+main{max-width:1180px;margin:-30px auto 0;padding:0 24px 40px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(15,23,42,.06);padding:22px;margin-bottom:20px}
+.card > h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 8px;font-weight:800}
+.icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#134e4a);color:#7fe3df;flex:0 0 auto}
+.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.stat b{font-size:20px;color:var(--ink);font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:999px;background:#f1f5f9;color:var(--ink2);border:1px solid var(--line);font-weight:600}
+.pill.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.pill.err{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+.pill.warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;transition:filter .15s,transform .15s}
+button:active{transform:translateY(1px)}
+.btn-ghost{background:#f1f5f9;color:var(--ink2);border:1px solid var(--line)}
+.btn-ghost:hover{background:#e8eef5}
+.btn-danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.btn-danger:hover{background:#fecaca}
+.devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:16px}
+.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:12px;background:#f8fafc}
+.dev{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.05);display:flex;flex-direction:column}
+.dev-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#0f172a,#123c3a);color:#e8eefc;flex-wrap:wrap}
+.dev-head .who{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px}
+.dev-head .num{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:12.5px;color:#8fe3df}
+.dev-head .when{font-size:12px;color:#b9c6db;direction:ltr}
+.dev-body{padding:12px 14px 14px}
+.grp{margin:0 0 10px}
+.grp h4{margin:0 0 6px;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.2px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;font-size:12.8px;min-height:34px}
+.row .k{color:var(--muted);white-space:nowrap;font-size:12.3px}
+.row .v{font-weight:700;color:var(--ink);text-align:left;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;max-width:62%}
+.row .v.ar{direction:rtl;text-align:right}
+.row.wide{grid-column:1/-1}
+.row.wide .v{max-width:80%}
+.ua{font-size:11.5px;color:var(--muted);direction:ltr;text-align:left;background:#0b1220;color:#c9d6ea;border-radius:8px;padding:8px 10px;margin-top:8px;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5}
+.flag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid}
+.flag.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.flag.err{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+.flag.warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
+ul.tips{margin:0;padding:0;list-style:none;counter-reset:t}
+ul.tips li{position:relative;margin:0 0 12px;padding:14px 50px 14px 16px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;font-size:17px;line-height:2;color:var(--ink2)}
+ul.tips li::before{counter-increment:t;content:counter(t);position:absolute;inset-inline-start:14px;top:11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0d9488,#0891b2);color:#fff;font-size:12.5px;font-weight:800}
+ul.tips b{color:var(--ink)}
+.legal{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;color:#7c2d12;font-size:14.5px;font-weight:700;text-align:center}
+.sig{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#080f1c,#10233f 55%,#0a3a38);color:#e8eefc;box-shadow:0 10px 26px rgba(8,15,28,.18)}
+.sig .lines{display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.9}
+.sig .name{font-weight:800;font-size:17px;color:#fff}
+.sig .role{color:#9fe7e1;font-size:14.5px}
+.sig a{color:#8fe3df;text-decoration:none;border-bottom:1px solid rgba(143,227,223,.45);font-weight:700;font-size:14.5px;direction:ltr;display:inline-block;padding-bottom:1px}
+.sig a:hover{color:#fff;border-bottom-color:#fff}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--muted);font-size:13px}
+.foot-inner{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.hidden{display:none!important}
+@media (max-width:900px){.devices{grid-template-columns:1fr}}
+@media (max-width:640px){main{padding:0 14px 32px}.card{padding:16px}.rows{grid-template-columns:1fr}.hero{padding:26px 16px 48px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker"><span class="dot"></span> لوحة المدرب · بث مباشر</span>
+    <h1>ما يراه المتدربون الآن، على شاشة القاعة</h1>
+    <p class="lede">كل جهاز يفتح صفحة المتدرب يظهر هنا تلقائياً: الموقع التقريبي من عنوان IP، ودقة الموقع من الجهاز، وحالة الكاميرا، وملخص الجهاز. الصفحة تقرأ من قناة ntfy عامة، بلا حساب ولا تسجيل دخول.</p>
+    <div class="chips">
+      <span class="chip" id="topicChip">topic: —</span>
+      <span class="chip">تحديث كل ٣ ثوانٍ</span>
+      <span class="chip">بدون حساب أو باك إند</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="bar">
+      <div class="stats">
+        <div class="stat">عدد الأجهزة اللي فتحت <b id="devCount">0</b></div>
+        <div class="stat">رسائل مقروءة <b id="msgCount">0</b></div>
+        <div class="stat">آخر تحديث <span id="lastPoll" style="direction:ltr;font-weight:700;color:#334155">—</span></div>
+      </div>
+      <div class="stats">
+        <span class="pill" id="connPill">جارٍ الاتصال…</span>
+        <button class="btn-danger" id="btnClear" type="button">مسح الكل</button>
+      </div>
+    </div>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:13px">«مسح الكل» يفرّغ الشاشة فقط. البيانات مؤقتة: لا تُحفظ عند أي جهة، والقناة نفسها تحذف رسائلها تلقائياً بعد ساعات، فإغلاق الجلسة يعني نهايتها. الأحدث يظهر أولاً.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span> الأجهزة المتصلة</h2>
+    <div class="devices" id="devices"><div class="empty" id="empty">بانتظار أول جهاز… افتح صفحة المتدرب على الموبايل.</div></div>
+  </section>
+
+  <section class="card" id="tipsCard">
+    <h2><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span> إزاي تأمّن نفسك</h2>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:14px">اثنتا عشرة خطوة عملية، تُقرأ بصوت عالٍ في نهاية الجلسة.</p>
+    <ul class="tips" id="tips"></ul>
+    <p class="legal">هذا المحتوى لأغراض التدريب فقط.</p>
+    <div class="sig">
+      <div class="lines">
+        <span class="name">🔹 د. محمد محسن رمضان</span>
+        <span class="role">💼 مستشار الأمن السيبراني ومكافحة الجرائم الإلكترونية</span>
+        <a href="https://drmohamed-mohseen.my.canva.site/" target="_blank" rel="noopener noreferrer">🔗 https://drmohamed-mohseen.my.canva.site/</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>صفحة مدرب · قراءة فقط من قناة ntfy العامة · بدون حسابات · بدون تحليلات</span>
+    <span class="pill" id="footPill">—</span>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var TOPIC = "ia-awareness-f5bc1c2b9db5670f";
+  var BASE = "https://ntfy.sh/" + TOPIC;
+  var KEY = "ia_admin_v1";
+
+  var TIPS = [
+    "راجع أذونات الكاميرا والموقع لكل موقع من أيقونة القفل بجوار العنوان، واسحب الإذن من أي موقع لا يحتاجه فعلاً.",
+    "لا توافق على أذونات الكاميرا أو الميكروفون أو الموقع من رابط وصلك في رسالة أو إعلان، حتى لو بدا أنه من جهة تعرفها.",
+    "اقرأ النطاق كلمة بكلمة قبل الموافقة: اسم مشابه بحرف واحد قد يكون موقعاً مختلفاً تماماً عن الموقع الذي تقصده.",
+    "افتح إعدادات المتصفح مرة كل شهر، واحذف أذونات المواقع القديمة التي لم تعد تزورها.",
+    "عند الشك ارفض، فالرفض لا يمنعك من استخدام الموقع، أما الموافقة فتبقى محفوظة وتُستغل في زيارة قادمة.",
+    "فعّل التحقق بخطوتين على البريد الإلكتروني وحساباتك المهمة، واستخدم تطبيق مصادقة بدلاً من رسائل SMS حين يتاح ذلك.",
+    "استخدم مدير كلمات مرور: كلمة مرور مختلفة لكل حساب، ولا تعِد استخدام كلمة واحدة في أكثر من موقع.",
+    "حدّث المتصفح ونظام التشغيل فور وصول التحديثات، فأكثر الاختراقات تستهدف ثغرات معروفة في نسخ قديمة.",
+    "راجع الأجهزة والجلسات المسجّلة في حساباتك، وأنهِ أي جلسة لا تعرفها أو لا تستخدمها.",
+    "لا تثبّت إضافات متصفح إلا من مصدر موثوق، واحذف الإضافات التي لا تستخدمها، فراجعتها ترى كل صفحة تفتحها.",
+    "غطِّ الكاميرا فعلياً عند عدم الحاجة، وتجنّب إدخال بيانات حساسة على شبكة واي فاي عامة بدون اتصال آمن.",
+    "تذكّر أن عنوان IP وحده يكشف بلدك ومدينتك ومزوّد خدمتك، فوجود الكاميرا مغلقة لا يعني أنك مجهول."
+  ];
+
+  var items = [];
+  var last = 0;
+  var clearedAt = 0;
+  var seen = {};
+  var polls = 0, msgs = 0, fails = 0;
+  var timer = null, stopped = false;
+
+  function $(id) { return document.getElementById(id); }
+  function pad(x) { return String(x).padStart(2, "0"); }
+  function stamp(ms) {
+    var d = new Date(ms);
+    return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+  function val(v) { return (v === null || v === undefined || v === "") ? "غير متاح" : String(v); }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && Array.isArray(o.items)) {
+        items = o.items.filter(function (it) { return it && it.id && it.time; });
+        items.forEach(function (it) { seen[it.id] = 1; });
+        last = Number(o.last) || 0;
+        clearedAt = Number(o.clearedAt) || 0;
+        msgs = items.length;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ items: items.slice(0, 80), last: last, clearedAt: clearedAt })); } catch (e) {}
+  }
+
+  function deviceName(d) {
+    if (d.os && d.br) return d.os + " · " + d.br;
+    return "جهاز متدرب";
+  }
+
+  function card(d, n) {
+    var gps = d.gps || {};
+    var cam = d.cam || {};
+    var a = d.auto || {};
+    var ip = d.ip || {};
+    var el = document.createElement("article");
+    el.className = "dev";
+    var camFlag = cam.s === "active" ? '<span class="flag ok">تعمل</span>'
+      : cam.s === "denied" ? '<span class="flag err">مرفوضة</span>'
+      : cam.s === "error" ? '<span class="flag warn">تعذّر التشغيل</span>'
+      : '<span class="flag warn">لم تُطلب</span>';
+    var gpsFlag = (gps.lat != null) ? '<span class="flag ok">تم التحديد</span>'
+      : gps.s === "denied" ? '<span class="flag err">مرفوض</span>'
+      : gps.s === "error" ? '<span class="flag warn">تعذّر</span>'
+      : '<span class="flag warn">بانتظار الإذن</span>';
+    var camRes = (cam.w && cam.h) ? (cam.w + " × " + cam.h) : "—";
+    var gpsVal = (gps.lat != null)
+      ? (Number(gps.lat).toFixed(5) + ", " + Number(gps.lon).toFixed(5))
+      : (gps.s === "denied" ? "رفض الإذن" : "غير متاح");
+    var acc = (gps.acc != null) ? ("± " + Math.round(gps.acc) + " م") : "—";
+    var scr = a.scr ? (a.scr.w + " × " + a.scr.h) : "غير متاح";
+    var batt = (a.batt && a.batt.level != null) ? (Math.round(a.batt.level * 100) + "%" + (a.batt.charging ? " · تُشحن" : "")) : "غير متاح";
+    var ua = d.ua || "";
+
+    el.innerHTML =
+      '<div class="dev-head"><div class="who"><span class="num">' + n + '</span><span>' + deviceName(d) + '</span></div>' +
+      '<span class="when">' + stamp(d.time) + '</span></div>' +
+      '<div class="dev-body">' +
+        '<div class="grp"><h4>الشبكة والموقع التقريبي</h4><div class="rows">' +
+          '<div class="row"><span class="k">عنوان IP</span><span class="v">' + val(ip.ip) + '</span></div>' +
+          '<div class="row"><span class="k">الدولة</span><span class="v ar">' + val(ip.country) + (ip.cc ? " (" + ip.cc + ")" : "") + '</span></div>' +
+          '<div class="row"><span class="k">المدينة</span><span class="v ar">' + val(ip.city) + '</span></div>' +
+          '<div class="row"><span class="k">المنطقة</span><span class="v ar">' + val(ip.region) + '</span></div>' +
+          '<div class="row wide"><span class="k">مزوّد الخدمة (ISP)</span><span class="v ar">' + val(ip.isp) + '</span></div>' +
+        '</div></div>' +
+        '<div class="grp"><h4>الموقع الدقيق من الجهاز ' + gpsFlag + '</h4><div class="rows">' +
+          '<div class="row"><span class="k">الإحداثيات</span><span class="v">' + gpsVal + '</span></div>' +
+          '<div class="row"><span class="k">دقة القراءة</span><span class="v">' + acc + '</span></div>' +
+        '</div></div>' +
+        '<div class="grp"><h4>الكاميرا ' + camFlag + '</h4><div class="rows">' +
+          '<div class="row"><span class="k">الاتجاه</span><span class="v ar">' + (cam.f === "front" ? "أمامية" : cam.f === "back" ? "خلفية" : "—") + '</span></div>' +
+          '<div class="row"><span class="k">الدقة</span><span class="v">' + camRes + '</span></div>' +
+        '</div></div>' +
+        '<div class="grp"><h4>ملخص الجهاز</h4><div class="rows">' +
+          '<div class="row"><span class="k">النظام</span><span class="v ar">' + val(d.os) + '</span></div>' +
+          '<div class="row"><span class="k">المتصفح</span><span class="v ar">' + val(d.br) + '</span></div>' +
+          '<div class="row"><span class="k">الشاشة</span><span class="v">' + scr + '</span></div>' +
+          '<div class="row"><span class="k">اللغة</span><span class="v">' + val(a.lang) + '</span></div>' +
+          '<div class="row"><span class="k">المنطقة الزمنية</span><span class="v">' + val(a.tz) + '</span></div>' +
+          '<div class="row"><span class="k">البطارية</span><span class="v">' + batt + '</span></div>' +
+        '</div></div>' +
+        '<div class="ua">' + (ua.length > 150 ? ua.slice(0, 150) + "…" : ua) + '</div>' +
+      '</div>';
+    return el;
+  }
+
+  function render() {
+    var box = $("devices");
+    box.textContent = "";
+    if (!items.length) {
+      var e = document.createElement("div");
+      e.id = "empty";
+      e.className = "empty";
+      e.textContent = "بانتظار أول جهاز… افتح صفحة المتدرب على الموبايل.";
+      box.appendChild(e);
+    } else {
+      items.forEach(function (d, i) { box.appendChild(card(d, items.length - i)); });
+    }
+    var uniq = {};
+    items.forEach(function (d) { if (d.dev) uniq[d.dev] = 1; });
+    $("devCount").textContent = String(Object.keys(uniq).length);
+    $("msgCount").textContent = String(msgs);
+    $("footPill").textContent = !items.length ? "لا بيانات بعد" : (items.length === 1 ? "بطاقة واحدة على الشاشة" : items.length + " بطاقات على الشاشة");
+  }
+
+  function setConn(kind, text) {
+    var p = $("connPill");
+    p.className = "pill" + (kind ? " " + kind : "");
+    p.textContent = text;
+  }
+
+  function accept(obj, time, id) {
+    if (!obj || obj.v !== 1 || !obj.dev) return;
+    if (seen[id]) return;
+    if (clearedAt && time * 1000 <= clearedAt) return;
+    seen[id] = 1;
+    var rec = obj;
+    rec.id = id;
+    rec.time = time * 1000;
+    items.unshift(rec);
+    if (items.length > 80) items.length = 80;
+    msgs++;
+  }
+
+  function poll() {
+    if (stopped) return;
+    var floor = Math.max(last, Math.floor(clearedAt / 1000));
+    var since = floor ? String(floor - 1) : "all";
+    var delay = 3000;
+    var ctrl = new AbortController();
+    var t = setTimeout(function () { ctrl.abort(); }, 8000);
+    fetch(BASE + "/json?poll=1&since=" + since, { cache: "no-store", signal: ctrl.signal })
+      .then(function (r) {
+        if (r.status === 429) { fails++; setConn("warn", "تحديد مؤقت (429) — إبطاء"); throw new Error("429"); }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (txt) {
+        polls++; fails = 0;
+        setConn("ok", "متصل بالقناة");
+        var changed = false;
+        txt.split("\n").forEach(function (line) {
+          line = line.trim();
+          if (!line) return;
+          var m;
+          try { m = JSON.parse(line); } catch (e) { return; }
+          if (!m || m.event !== "message" || !m.message) return;
+          var obj;
+          try { obj = JSON.parse(m.message); } catch (e) { return; }
+          var before = items.length;
+          accept(obj, m.time, m.id);
+          if (items.length !== before) changed = true;
+          if (m.time > last) last = m.time;
+        });
+        $("lastPoll").textContent = stamp(Date.now());
+        if (changed) { render(); save(); }
+        else { $("msgCount").textContent = String(msgs); }
+        if (!items.length) $("footPill").textContent = "لا بيانات بعد";
+      })
+      .catch(function (err) {
+        fails++;
+        var is429 = String(err && err.message) === "429";
+        if (!is429) setConn("err", "تعذّر القراءة — إعادة المحاولة");
+        delay = is429 ? 12000 : 6000;
+      })
+      .finally(function () {
+        clearTimeout(t);
+        if (stopped) return;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(poll, delay);
+      });
+  }
+
+  function boot() {
+    TIPS.forEach(function (t) {
+      var li = document.createElement("li");
+      li.innerHTML = t;
+      $("tips").appendChild(li);
+    });
+    $("topicChip").textContent = "قناة العرض";
+    load();
+    render();
+    $("btnClear").addEventListener("click", function () {
+      items = []; seen = {}; msgs = 0;
+      clearedAt = Date.now();
+      save();
+      render();
+      setConn("", "تم مسح العرض من الشاشة");
+    });
+    poll();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
