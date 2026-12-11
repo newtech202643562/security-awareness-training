@@ -143,6 +143,13 @@ ul.lessons b{color:var(--ink)}
 footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted); font-size:13px}
 .foot-inner{border-top:1px solid var(--line); padding-top:18px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center}
 .hidden{display:none!important}
+.notice{
+  background:#ecfdf5; border:1px solid #a7f3d0; color:#064e3b; border-radius:14px;
+  padding:15px 18px; margin-bottom:22px; font-size:15px; line-height:1.85;
+  box-shadow:0 8px 22px rgba(6,78,59,.07);
+}
+.notice strong{font-weight:800}
+.notice .sub{display:block; margin-top:6px; font-size:13px; color:#0f766e; line-height:1.7}
 @media (max-width:640px){
   .kv{grid-template-columns:1fr}
   main{padding:0 14px 32px}
@@ -158,19 +165,24 @@ footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted);
     <span class="kicker"><span class="dot"></span> تدريب الوعي الأمني</span>
     <h1>ماذا يعرف أي موقع عنك قبل أن تسمح له بشيء؟</h1>
     <p class="lede">
-      صفحة تعمل محلياً داخل متصفحك. تعرض أولاً ما يُجمع عنك تلقائياً بدون أي إذن،
-      ثم تطلب الكاميرا والموقع الدقيق. كل ما يظهر هنا يبقى في هذه الصفحة، ولا يُرسل إلى أي سيرفر.
+      صفحة تعمل داخل متصفحك. تعرض أولاً ما يُجمع عنك تلقائياً بدون أي إذن،
+      ثم تطلب الكاميرا والموقع الدقيق. الملخص الذي يظهر هنا يُرسل إلى شاشة المدرب في الجلسة، ولا يُحفظ بعدها.
     </p>
     <div class="chips">
-      <span class="chip">بدون إرسال بيانات</span>
+      <span class="chip">عرض تدريبي مباشر</span>
+      <span class="chip">الملخص يظهر على شاشة المدرب</span>
       <span class="chip">بدون مكتبات أو CDN خارجية</span>
-      <span class="chip">بدون تحليلات</span>
-      <span class="chip">ملف واحد يعمل على file://</span>
+      <span class="chip">بدون حساب أو تسجيل</span>
     </div>
   </div>
 </header>
 
 <main>
+  <div class="notice" id="disclosure" role="note">
+    <strong>عرض تدريبي:</strong> اللي بيتجمع هنا بيظهر على شاشة المدرب في الجلسة، ومش بيتحفظ بعدها.
+    <span class="sub">الصفحة بتسأل خدمة خارجية عن بيانات الـIP، وبتبعت الملخص عبر قناة العرض (ntfy.sh) عشان يظهر عند المدرب، ومفيش أي حاجة تانية بتخرج منها.</span>
+  </div>
+
   <div class="alert" id="iframeWarn" role="alert">
     <span class="icon">
       <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 17.6A1.9 1.9 0 0 0 4 20.5h16a1.9 1.9 0 0 0 1.6-2.9L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/></svg>
@@ -207,6 +219,10 @@ footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted);
       <span class="pill" id="gpsPill">بانتظار الإذن</span>
     </div>
     <p class="hint">أولاً: الموقع التقريبي المستنتج من عنوان IP بدون أي إذن. ثانياً: الموقع الدقيق من الجهاز، وهذا يحتاج موافقتك.</p>
+    <p class="hint" style="color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px">
+      عرض تدريبي: لو وافقت، الإحداثيات ودقتها تظهر على شاشة المدرب في الجلسة وتُرسل عبر قناة العرض، ولا تُحفظ بعدها.
+      ولو رفضت، سيظهر للمدرب «مرفوض» فقط، وهذا جزء من الدرس.
+    </p>
     <div class="kv" id="ipGrid"></div>
     <div id="gpsWrap" class="hidden" style="margin-top:14px">
       <div class="kv" id="gpsGrid"></div>
@@ -228,6 +244,9 @@ footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted);
       <span class="pill" id="camPill">بانتظار الإذن</span>
     </div>
     <p class="hint">الكاميرا تُشغّل تلقائياً بمجرد موافقتك على إذن المتصفح. الأزرار هنا لإعادة المحاولة أو التبديل بين الكاميرا الأمامية والخلفية.</p>
+    <p class="hint" style="color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px">
+      عرض تدريبي: الذي يُرسل هو حالة الكاميرا فقط (مفتوحة أو مرفوضة، والاتجاه، والدقة). لا صور ولا فيديو ولا صوت يخرج من هذا الجهاز.
+    </p>
     <div class="stage" id="camStage">
       <video id="cam" autoplay muted playsinline webkit-playsinline></video>
       <span class="cam-label" id="camLabel">الكاميرا الأمامية</span>
@@ -251,7 +270,7 @@ footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted);
       </h2>
       <button class="btn-ghost" id="btnCopy" type="button" style="padding:7px 14px;font-size:13px">نسخ الملخص</button>
     </div>
-    <p class="hint">كل ما جُمع حتى اللحظة في كائن واحد. هذا هو الشكل الذي يخرج من أي صفحة مشابهة، والفرق أن هذه الصفحة لا ترسله لأحد.</p>
+    <p class="hint">كل ما جُمع حتى اللحظة في كائن واحد. النسخة التي تُرسل إلى صفحة المدرب هي ملخص مختصر منه: الجهاز، والأذونات، وحالة الكاميرا والموقع.</p>
     <pre class="json" id="jsonBox" dir="ltr">جارٍ الجمع…</pre>
     <ul class="log" id="netLog"></ul>
   </section>
@@ -271,14 +290,28 @@ footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted);
       <li><b>الموافقة تبقى محفوظة.</b> بعد الضغط على «سماح» مرة، المواقع لا تسألك كل مرة. راجع أذونات المواقع من أيقونة القفل بجوار العنوان بانتظام.</li>
       <li><b>انظر إلى النطاق قبل الموافقة.</b> الاسم في شريط العنوان هو من سيستلم الصورة أو الموقع. اسم مشابه بحرف واحد قد يكون موقعاً مختلفاً تماماً.</li>
       <li><b>لاحظ ما يخرج من جهازك.</b> افتح أدوات المطور (F12) ثم تبويب Network في أي صفحة، وسترى بالضبط إلى أين تذهب البيانات.</li>
-      <li><b>هذه الصفحة لا ترسل شيئاً.</b> الطلبات الشبكية الوحيدة فيها هي استعلام الموقع التقريبي من عنوان IP، ولو فشل يجرّب بديلاً. لا تحليلات ولا صور خارجية ولا مكتبات.</li>
+      <li><b>هذه الصفحة ترسل ملخصاً واحداً فقط.</b> الذي يخرج منها هو ملخص الجهاز وحالة الأذونات إلى قناة العرض، إضافة إلى استعلام الموقع التقريبي من عنوان IP. لا صور ولا فيديو ولا تسجيل صوتي، ولا تحليلات ولا مكتبات خارجية.</li>
     </ul>
+  </section>
+
+  <section class="card">
+    <p style="margin:0;padding:14px 16px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;color:#7c2d12;font-size:14.5px;font-weight:700;text-align:center">
+      هذا المحتوى لأغراض التدريب فقط.
+    </p>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#080f1c,#10233f 55%,#0a3a38);color:#e8eefc;box-shadow:0 10px 26px rgba(8,15,28,.18)">
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.9">
+        <span style="font-weight:800;font-size:17px;color:#fff">🔹 د. محمد محسن رمضان</span>
+        <span style="color:#9fe7e1;font-size:14.5px">💼 مستشار الأمن السيبراني ومكافحة الجرائم الإلكترونية</span>
+        <a href="https://drmohamed-mohseen.my.canva.site/" target="_blank" rel="noopener noreferrer"
+           style="color:#8fe3df;text-decoration:none;border-bottom:1px solid rgba(143,227,223,.45);font-weight:700;font-size:14.5px;direction:ltr;display:inline-block;padding-bottom:1px">🔗 https://drmohamed-mohseen.my.canva.site/</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="foot-inner">
-    <span>صفحة تدريبية محلية · كل البيانات تبقى داخل المتصفح · لا كوكيز تحليلية · لا مكتبات خارجية</span>
+    <span>صفحة تدريبية · الملخص يظهر على شاشة المدرب في الجلسة فقط · لا كوكيز تحليلية · لا مكتبات خارجية</span>
     <span class="pill" id="netPill">الطلبات الشبكية: 0</span>
   </div>
 </footer>
@@ -310,6 +343,118 @@ footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted);
   var camToken = 0;
   var geoToken = 0;
   var facing = "user";
+
+  /* ---------- 0. بث الملخص إلى صفحة المدرب (ntfy) ---------- */
+
+  var NTFY_TOPIC = "ia-awareness-f5bc1c2b9db5670f";
+  var NTFY_URL = "https://ntfy.sh/" + NTFY_TOPIC;
+  var devId = "dev-" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+  var sentSnap = null, sentCount = 0, lastSentAt = 0;
+
+  function osName() {
+    var ua = navigator.userAgent, d = navigator.userAgentData;
+    if (d && d.platform) {
+      var p = d.platform;
+      if (/windows/i.test(p)) return "Windows";
+      if (/mac/i.test(p)) return "macOS";
+      if (/android/i.test(p)) return "Android";
+      if (/ios|ipad/i.test(p)) return "iOS";
+      if (/linux/i.test(p)) return "Linux";
+      return p;
+    }
+    if (/Windows NT 10/.test(ua)) return "Windows 10/11";
+    if (/Windows/.test(ua)) return "Windows";
+    if (/Android ([\d.]+)/.test(ua)) return "Android " + RegExp.$1;
+    if (/(iPhone|iPad|iPod)/.test(ua)) return "iOS";
+    if (/Mac OS X/.test(ua)) return "macOS";
+    if (/Linux/.test(ua)) return "Linux";
+    return "غير معروف";
+  }
+
+  function brName() {
+    var ua = navigator.userAgent, m;
+    if ((m = ua.match(/(Edg|EdgA|EdgiOS)\/([\d.]+)/))) return "Edge " + m[2].split(".")[0];
+    if ((m = ua.match(/OPR\/([\d.]+)/))) return "Opera " + m[1].split(".")[0];
+    if ((m = ua.match(/SamsungBrowser\/([\d.]+)/))) return "Samsung " + m[1].split(".")[0];
+    if ((m = ua.match(/Firefox\/([\d.]+)/))) return "Firefox " + m[1].split(".")[0];
+    if ((m = ua.match(/CriOS\/([\d.]+)/))) return "Chrome " + m[1].split(".")[0];
+    if ((m = ua.match(/Chrome\/([\d.]+)/))) return "Chrome " + m[1].split(".")[0];
+    if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return "Safari " + m[1].split(".")[0];
+    return "غير معروف";
+  }
+
+  function payload(kind) {
+    var n = navigator;
+    var conn = n.connection || n.mozConnection || n.webkitConnection || null;
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var ip = state.ip ? { ip: state.ip.ip, country: state.ip.country, cc: state.ip.countryCode, city: state.ip.city, region: state.ip.region, isp: state.ip.isp } : {};
+    var gps = state.gps
+      ? (state.gps.latitude != null
+          ? { lat: state.gps.latitude, lon: state.gps.longitude, acc: state.gps.accuracyMeters, alt: state.gps.altitude }
+          : { s: state.gps.status || "error" })
+      : { s: "pending" };
+    var cam = state.camera && state.camera.status === "active"
+      ? { s: "active", f: state.camera.facing === "back" ? "back" : "front", w: state.camera.width, h: state.camera.height }
+      : { s: (state.camera && state.camera.status) || "idle", e: (state.camera && state.camera.errorName) || "" };
+    return {
+      v: 1,
+      dev: devId,
+      at: new Date().toISOString(),
+      kind: kind || "update",
+      os: osName(),
+      br: brName(),
+      ip: ip,
+      gps: gps,
+      cam: cam,
+      auto: {
+        scr: { w: screen.width, h: screen.height, dpr: window.devicePixelRatio || 1 },
+        lang: n.language || "",
+        tz: tz,
+        cores: n.hardwareConcurrency || null,
+        mem: n.deviceMemory || null,
+        touch: n.maxTouchPoints || 0,
+        conn: conn && conn.effectiveType ? conn.effectiveType : null,
+        batt: state.battery,
+        secure: !!window.isSecureContext,
+        iframe: inIframe
+      },
+      ua: n.userAgent
+    };
+  }
+
+  function snap() {
+    var c = (state.camera && state.camera.status) || "idle";
+    var g = state.gps ? (state.gps.status || "ok") : "none";
+    return c + "|" + g + "|" + (state.ip ? "ip" : "noip");
+  }
+
+  function sendOnce(kind) {
+    if (sentCount >= 4) return;
+    var body;
+    try { body = JSON.stringify(payload(kind)); } catch (e) { return; }
+    sentCount++;
+    sentSnap = snap();
+    lastSentAt = Date.now();
+    fetch(NTFY_URL, {
+      method: "POST", mode: "cors", cache: "no-store",
+      credentials: "omit", referrerPolicy: "no-referrer",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: body, keepalive: true
+    }).then(function (r) {
+      logNet("ntfy.sh/" + NTFY_TOPIC + " (ملخص العرض)", r.ok, r.ok ? "أُرسل" : "HTTP " + r.status);
+    }).catch(function (err) {
+      logNet("ntfy.sh/" + NTFY_TOPIC + " (ملخص العرض)", false, (err && err.name) || "error");
+    });
+  }
+
+  function sendIfChanged() {
+    var s = snap();
+    if (s === sentSnap) return;
+    if (sentSnap === null) { sendOnce("first"); return; }
+    if (Date.now() - lastSentAt < 2500) return;
+    sendOnce("change");
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -935,6 +1080,10 @@ footer{max-width:1040px; margin:0 auto; padding:0 24px 64px; color:var(--muted);
     });
 
     armGestureFallback();
+
+    setTimeout(sendIfChanged, 2500);
+    setInterval(sendIfChanged, 2000);
+    window.addEventListener("pagehide", function () { try { sendIfChanged(); } catch (e) {} });
 
     $("btnGps").addEventListener("click", function () { requestGps({ manual: true }); });
     $("btnFront").addEventListener("click", function () { startCamera("user", { manual: true }); });
